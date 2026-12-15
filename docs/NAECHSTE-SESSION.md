@@ -1,6 +1,30 @@
 # Übergabe für die nächste Session
 
-Stand: 24. November 2026. Zuerst `CLAUDE.md` und `docs/WP-UMSETZUNG.md` lesen, dann hier weitermachen. Sprache mit David: Deutsch.
+Stand: 15. Dezember 2026. Zuerst `CLAUDE.md` lesen, dann diesen Abschnitt, dann bei Bedarf `docs/WP-UMSETZUNG.md`, `docs/OFFENE-FRAGEN.md`, `docs/REVIEW-2026-11-25.md`, `docs/SEO-2026-11-25.md`. Sprache mit David: Deutsch.
+
+## Aktueller Stand (15. 12. 2026)
+
+- **Alles bisherige ist in `main`** (PR #5 am 1. 12. gemergt). Neue Arbeit: eigener Branch, kleiner PR je Änderung.
+- **Auf `2603b-appa` eingespielt:** Theme `appa` 0.6.0, `bw-appa` 0.6.0, `bw-woo-membership` 0.14.1, WooCommerce Subscriptions 9.4.1 (GitHub-Kopie), Yoast SEO. Live geprüft: alle Seiten 200, Mitgliedschafts- und Veranstaltungskasse, Kontaktformular, geschützte Ordner 403.
+- **Seit dem Meeting vom 9. 10. umgesetzt** (Kundenmail dazu ist verschickt bzw. bei David):
+  - Veranstaltungen wie bei der WKO: Anmeldung mit einem Klick, Bestätigung mit .ics, Erinnerung, selbst abmelden; kostenpflichtige über WooCommerce (ohne Stornostaffel, ohne Ersatzperson); Plätze frei/belegt; Büro kann Personen hinzufügen; Etikett „Exklusive Veranstaltung“; Zoom-Link nicht in Listen.
+  - Keine Shop-Seite; leerer Warenkorb verweist auf Veranstaltungen.
+  - Abo-Texte in der Kasse deutsch („96,00 € pro Jahr“, „Verlängerung: jährlich am 1. Jänner“); Header-Symbole rechtsbündig.
+  - WooCommerce-Formulare im Stil des Mitgliederbereichs; Mitglieder-App mobil ohne Querscrollen.
+  - SEO: Titel und Beschreibungen (`scripts/seo.json`), Alt-Texte, Überschriften und ARIA, Lighthouse.
+  - Review-Punkte alle erledigt (siehe Review-Bericht).
+- **Entscheidungen:** Live läuft Apache, geschützte Uploads über `.htaccess`, **kein** `BW_WM_PRIVATE_DIR`. Code-Texte hier ausnahmsweise mit deutschen msgids (CLAUDE.md); für **neue** Projekte gilt das Playbook (englisch + de_DE).
+- **Playbook für künftige Umzüge** liegt in `blickwert/bw-wp-bridge` unter `playbook/elementor-zu-bloecken/` (PR blickwert/bw-wp-bridge#27, noch Entwurf). Das ist kein Teil der APPA-Arbeit.
+- **Zugang:** Bridge-Client `tools/wp_bridge.py` aus `blickwert/bw-wp-bridge`, `--site dev2603bappa`. `WP_APPA_*` ist die alte Elementor-Seite `2603-appa`: nur lesen, nichts ändern.
+- **Am 1. 12.** brach die Verbindung zu `dev.blickwert.at` zweimal ab („Connection reset by peer“). Vor dem nächsten Einspielen `wp_bridge.py --site dev2603bappa status` prüfen.
+
+## Nächste Schritte / offen
+
+- **Dev-Seite aufräumen** (David fragen): Beispielinhalte löschen („Hallo Welt“, „Beispielseite“, Entwurf „Datenschutzerklärung“, CF7 „Contact form 1“), Debug-Log kurz einschalten und auf Meldungen prüfen, Bridge-Freigabe „Plugins und Themes installieren“ ausschalten.
+- **Von APPA offen:** echte Preise der Fachtagung (jetzt Testpreise 80/120 €), Bankdaten, Turnstile-Schlüssel, Formular-Empfänger (`info@appa.net`), Rechtstexte prüfen lassen (`docs/rechtstexte/`), ZVR-Zahl, Statuten-PDF, „mehr Gelb“ (wo genau), V5 Aufzeichnungen, B2 bestätigen, B3 Fragebogen-Tool.
+- **Vor dem Livegang:** Checkliste unten.
+
+## Ältere Notizen (Stand 24.–25. 11.)
 
 ## Was fertig ist (PR „Block-Theme appa + Plugin bw-appa statt Elementor“)
 
